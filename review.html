@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Launch Room Review</title>
+<style>
+:root{--bg:#fff;--ink:#1d1d1b;--muted:#6b6660;--line:#ece7e1;--accent:#b8532a;--soft:#fbf3ee;--good:#2f5a3a;--goodbg:#f2f7f0;--warn:#a33b1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.01em}
+h1 .r{color:var(--accent)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;background:#fff}
+.gate{max-width:380px;margin:12vh auto 0;text-align:center}
+.gate input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;margin:14px 0 10px}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;font-size:15px;cursor:pointer;width:100%}
+.err{color:var(--warn);min-height:20px;font-size:14px}
+.top{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+@media(max-width:720px){.top{grid-template-columns:1fr}}
+.big{font-size:34px;font-weight:700;color:var(--accent);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--soft);border-radius:999px;padding:4px 11px;font-size:13px}
+.chip b{color:var(--accent)}
+.links a{display:inline-block;margin:6px 10px 0 0;color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+.scores{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+@media(max-width:720px){.scores{grid-template-columns:repeat(4,1fr)}}
+.sc{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.sc b{display:block;font-size:20px;color:var(--accent)}
+.sc span{font-size:11.5px;color:var(--muted)}
+.lvl{margin-top:30px}
+.lvl h2{font-size:19px;margin:0 0 8px;border-bottom:2px solid var(--accent);padding-bottom:6px}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding:14px 0}
+@media(max-width:720px){.qa{grid-template-columns:1fr}}
+.q{grid-column:1/-1;font-weight:700}
+.ans{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ans.empty{color:var(--muted);font-style:italic}
+.good{white-space:pre-wrap;background:var(--goodbg);color:var(--good);border-radius:10px;padding:10px 12px;font-size:14px}
+.lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:700}
+.note{white-space:pre-wrap}
+.flag{color:var(--warn);font-weight:600}
+.grade{display:grid;grid-template-columns:120px 44px 1fr;gap:10px;align-items:start;border-top:1px solid var(--line);padding:9px 0}
+.grade:first-of-type{border-top:0}
+.grade .n{font-weight:600}
+.grade .s{font-weight:700;color:var(--accent);font-size:17px}
+@media(max-width:560px){.grade{grid-template-columns:1fr 40px}.grade .c{grid-column:1/-1}}
+.ask{grid-column:1/-1;background:var(--soft);border-left:3px solid var(--accent);border-radius:8px;padding:9px 12px;font-size:14.5px}
+.ask b{color:var(--accent)}
+ol.grill{margin:6px 0 0;padding-left:20px}
+ol.grill li{margin:8px 0}
+ol.grill .where{display:block;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyU1ZDSpdgc-N-1XpP5CsYAMb7TcI50S--AtAvA0kvOPzD5XJ11o_98ufeUu20BTSL6/exec";
+const code = new URLSearchParams(location.search).get("c") || "";
+const app = document.getElementById("app");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const link = u => /^https?:\/\//.test(u) ? u : "";
+let pw = ""; try { pw = sessionStorage.getItem("lr_pw") || ""; } catch (e) {}
+
+function gate(msg){
+  app.innerHTML = `<div class="gate"><div class="eyebrow">Nat Habit · Launch Room</div><h1>Candidate <span class="r">review</span></h1>
+  <p class="muted">Enter the review password to see this submission.</p>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Password">
+  <div class="err" id="err">${esc(msg||"")}</div><button class="btn" id="go">Open</button></div>`;
+  const go = () => { pw = document.getElementById("pw").value.trim(); load(); };
+  document.getElementById("go").onclick = go;
+  document.getElementById("pw").onkeydown = e => { if (e.key === "Enter") go(); };
+  document.getElementById("pw").focus();
+}
+
+async function load(){
+  if (!code) { app.innerHTML = `<p class="muted">This link is missing the candidate code.</p>`; return; }
+  if (!pw) return gate();
+  app.innerHTML = `<p class="muted" style="margin-top:20vh;text-align:center">Loading…</p>`;
+  try {
+    const r = await fetch(API_URL, {method:"POST", body: JSON.stringify({action:"review", code, pw})});
+    const j = await r.json();
+    if (!j.ok) { try{sessionStorage.removeItem("lr_pw");}catch(e){} return gate(j.error === "wrong password" ? "That password didn't work." : "Couldn't find this candidate."); }
+    try { sessionStorage.setItem("lr_pw", pw); } catch (e) {}
+    render(j.data, j.key);
+  } catch (e) { gate("Couldn't reach the server. Check your connection and try again."); }
+}
+
+function render(d, key){
+  const v = k => d[k] || "";
+  const params = [["Insight","Review: Insight /5"],["Maths","Review: Commercial maths /5"],["Planning","Review: Planning /5"],["Execution","Review: Execution /5"],["Video","Review: Video defence /5"],["Problem solving","Review: Problem solving /5"],["P&L read","Review: P&L read /5"]];
+  const cm = {}; v("Score comments").split("\n").forEach(l => { const i = l.indexOf(":"); if (i > 0) cm[l.slice(0,i).trim().toLowerCase()] = l.slice(i+1).trim(); });
+  const grill = v("Grill questions").split("\n").map(l => l.split("||")).filter(x => x.length > 1).map(x => ({field:x[0].trim(), q:x.slice(1).join("||").trim()}));
+  const qName = f => { const k = key.find(k => k.field === f); return k ? k.q : f; };
+  const levels = []; let cur = null;
+  key.forEach(k => {
+    if (/^L\d/.test(k.level)) { cur = {name:k.level, items:[]}; levels.push(cur); }
+    else if (k.level) { cur = null; }
+    if (cur) cur.items.push(k);
+  });
+  const keysChars = v("Keys vs chars"); const m = keysChars.match(/(\d+) keys \/ (\d+) chars/);
+  const lowKeys = m && (+m[1]) < (+m[2]) * 0.5;
+  document.title = v("Name") + " · Launch Room Review";
+  app.innerHTML = `
+  <div class="eyebrow">Nat Habit · Launch Room review</div>
+  <h1>${esc(v("Name"))}</h1>
+  <div class="muted">${esc(v("Interview stage"))}${v("Your call")?" · Your call: <b>"+esc(v("Your call"))+"</b>":""} · Finished ${esc(v("Finished at"))}</div>
+
+  <div class="top">
+    <div class="card">
+      <div class="lbl">Summary</div>
+      <div class="note">${esc(v("Founder summary") || v("Review: Notes") || "Not scored yet.")}</div>
+      ${v("Tanu's interview notes") ? `<div class="lbl" style="margin-top:12px">Tanu's interview notes</div><div class="note">${esc(v("Tanu's interview notes"))}</div>` : ""}
+      <div class="links">
+        ${link(v("CV")) ? `<a href="${esc(v("CV"))}" target="_blank" rel="noopener">CV</a>` : ""}
+        ${link(v("L5 Video link")) ? `<a href="${esc(v("L5 Video link"))}" target="_blank" rel="noopener">Video (Level 5)</a>` : `<span class="muted">No video link</span>`}
+      </div>
+    </div>
+    <div class="card">
+      <div class="lbl">Overall</div>
+      <div class="big">${esc(v("Overall /10") || "–")}<span class="muted" style="font-size:16px"> /10</span></div>
+      <div class="chips">
+        <span class="chip">Launch Room <b>${esc(v("Review: Total /35") || "–")}</b></span>
+        <span class="chip">Round 1 game <b>${esc(v("R1 game score /20") || "–")}</b></span>
+        <span class="chip">Time <b>${esc(v("Total minutes"))} min</b></span>
+        <span class="chip">Tab switches <b>${esc(v("Tab switches"))}</b></span>
+        <span class="chip ${lowKeys?"flag":""}">${esc(keysChars)}${lowKeys?" (check)":""}</span>
+      </div>
+    </div>
+  </div>
+  <div class="card"><div class="lbl">Graded on 7 things (out of 5)</div>
+    ${params.map(([n,k]) => `<div class="grade"><div class="n">${n}</div><div class="s">${esc(v(k)||"–")}</div><div class="c">${esc(cm[n.toLowerCase()]||"")}</div></div>`).join("")}
+  </div>
+  ${grill.length ? `<div class="card"><div class="lbl">Questions to grill them on</div><ol class="grill">${grill.map(g => `<li>${esc(g.q)}<span class="where">On: ${esc(qName(g.field))}</span></li>`).join("")}</ol></div>` : ""}
+  ${v("Review: Notes") && v("Founder summary") ? `<div class="card"><div class="lbl">Claude's detailed notes</div><div class="note">${esc(v("Review: Notes"))}</div></div>` : ""}
+
+  ${levels.map(L => `<section class="lvl"><h2>${esc(L.name)}</h2>
+    ${L.items.map(it => { const a = v(it.field); return `<div class="qa"><div class="q">${esc(it.q)}</div>
+      <div><div class="lbl">Their answer</div><div class="ans ${a?"":"empty"}">${a?esc(a):"No answer"}</div></div>
+      <div><div class="lbl">What a strong answer looks like</div><div class="good">${esc(it.good||"")}</div></div>
+      ${grill.filter(g => g.field === it.field).map(g => `<div class="ask"><b>Ask:</b> ${esc(g.q)}</div>`).join("")}</div>`; }).join("")}
+  </section>`).join("")}
+  <p class="muted" style="margin-top:40px;font-size:13px">Pulled live from the Category Run sheet. Private: please don't share this link outside the hiring team.</p>`;
+}
+load();
+</script>
+</body>
+</html>
