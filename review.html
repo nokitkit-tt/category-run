@@ -53,6 +53,25 @@ h1 .r{color:var(--accent)}
 ol.grill{margin:6px 0 0;padding-left:20px}
 ol.grill li{margin:8px 0}
 ol.grill .where{display:block;font-size:12px;color:var(--muted)}
+details.sec{border:1px solid var(--line);border-radius:14px;margin:14px 0;background:#fff}
+details.sec>summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"Show";font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px}
+details.sec[open]>summary::after{content:"Hide"}
+details.sec>.in{padding:0 18px 16px}
+.part{font-size:22px;margin:40px 0 4px;color:var(--ink)}
+.part span{color:var(--accent)}
+.ds h2{font-size:20px;margin:4px 0 6px}.ds h2 .r{color:var(--accent)}
+.ds h3{font-size:15px;margin:16px 0 4px;color:var(--accent)}
+.ds ul{margin:4px 0;padding-left:20px}.ds li{margin:3px 0}
+.ds .small{font-size:13px}
+.ds .tbl{overflow-x:auto}.ds table{border-collapse:collapse;width:100%;font-size:13.5px}
+.ds th,.ds td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.ds th{background:var(--soft)}
+.ds .qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.ds .quote{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:13.5px}
+.ds .quote span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.ds .eyebrow{display:none}
 </style>
 </head>
 <body>
@@ -63,6 +82,7 @@ const code = new URLSearchParams(location.search).get("c") || "";
 const app = document.getElementById("app");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const link = u => { const m = String(u || "").match(/https?:\/\/\S+/); return m ? m[0] : ""; };
+const DOSSIER = "\n<div class=\"eyebrow\">Case file</div>\n<h2>Brightwell Anti-Dandruff <span class=\"r\">Shampoo.</span></h2>\n<p class=\"muted small\">A made-up brand with made-up numbers. Everything you need is on this page, and it stays open to you all game.</p>\n\n<h3>1. The brand</h3>\n<ul>\n<li>Brightwell is a personal care brand doing \u20b9300 Cr a year. Its best seller is <b>Daily Shine shampoo</b> (340 ml, MRP \u20b9249).</li>\n<li>It sells on its own website, Amazon, Flipkart, quick commerce (Blinkit, Zepto, Instamart) and in shops.</li>\n</ul>\n\n<h3>2. The new product</h3>\n<ul>\n<li>A gentle anti-dandruff shampoo with tea tree and aloe, mild enough to use 3 to 4 times a week.</li>\n<li>Small in-house test, 30 people, 4 weeks: flakes down 68%, and 80% said their hair felt as soft as with a normal shampoo.</li>\n<li>Not dermatologist-tested yet.</li>\n<li>Two sizes: <b>180 ml</b> and <b>340 ml</b>.</li>\n</ul>\n\n<h3>3. The goal for year 1</h3>\n<ul>\n<li>Sell <b>\u20b918 Cr</b> (1,800 lakh) at selling price.</li>\n<li>Keep gross margin at <b>60% or more</b> online.</li>\n<li>Marketing budget: <b>\u20b91.2 Cr</b> for the first 3 months.</li>\n<li>Don't hurt Daily Shine by more than 10%.</li>\n</ul>\n\n<h3>4. The market</h3>\n<ul>\n<li>Most anti-dandruff shampoo (about 78%) is still bought in shops. Online is smaller but growing fast, and quick commerce is big in the metros.</li>\n<li>Dandruff searches jump every monsoon (June to September).</li>\n</ul>\n\n<h3>5. Competitors</h3>\n<div class=\"tbl\"><table>\n<thead><tr><th>Brand</th><th>Pack</th><th>MRP</th><th>Rating</th><th>What unhappy buyers say</th></tr></thead>\n<tbody>\n<tr><td>ClearCo</td><td data-l=\"Pack\">340 ml</td><td data-l=\"MRP\">\u20b9399</td><td data-l=\"Rating\">4.2\u2605</td><td data-l=\"Complaint\">\"Hair feels like straw\", strong smell</td></tr>\n<tr><td>HeadFresh</td><td data-l=\"Pack\">180 ml</td><td data-l=\"MRP\">\u20b9199</td><td data-l=\"Rating\">4.0\u2605</td><td data-l=\"Complaint\">\"Dandruff back in 2 weeks\"</td></tr>\n<tr><td>Scalpwise Derm</td><td data-l=\"Pack\">100 ml</td><td data-l=\"MRP\">\u20b9549</td><td data-l=\"Rating\">4.4\u2605</td><td data-l=\"Complaint\">\"Works, but too expensive to use often\"</td></tr>\n</tbody></table></div>\n\n<h3>6. What people say</h3>\n<div class=\"qgrid\">\n<div class=\"quote\">\"I ride with a helmet all day. My scalp itches by 4 pm.\"<span>Amazon review</span></div>\n<div class=\"quote\">\"Flakes show up on every black kurti. So embarrassing.\"<span>Instagram comment</span></div>\n<div class=\"quote\">\"Anti-dandruff shampoos dry my hair, so I switch back to my normal one. Then the dandruff comes back.\"<span>Amazon review</span></div>\n<div class=\"quote\">\"The medicine smell stays on my pillow.\"<span>Amazon review</span></div>\n<div class=\"quote\">\"The derm one worked, but \u20b9549 for 100 ml? Not every week.\"<span>Reddit</span></div>\n<div class=\"quote\">\"I go to the gym twice a day. Sweat makes it worse.\"<span>Amazon review</span></div>\n<div class=\"quote\">\"Monsoon means dandruff season for me. Every single year.\"<span>Instagram comment</span></div>\n<div class=\"quote\">\"My husband and I share one bottle. It's gone in 10 days.\"<span>Flipkart review</span></div>\n</div>\n\n<h3>7. Cost and margin</h3>\n<ul>\n<li>Cost to make one bottle: <b>180 ml = \u20b948</b>, <b>340 ml = \u20b978</b>.</li>\n<li>GST on shampoo is <b>5%</b>. MRP and selling prices include GST.</li>\n<li><b>Gross margin</b> = (selling price without GST \u2212 cost) \u00f7 selling price without GST.</li>\n<li>Example: Daily Shine sells at \u20b9210. Without GST: 210 \u00f7 1.05 = \u20b9200. If it cost \u20b960, gross margin = (200 \u2212 60) \u00f7 200 = <b>70%</b>.</li>\n</ul>\n\n<h3>8. Channels</h3>\n<div class=\"tbl\"><table>\n<thead><tr><th>Channel</th><th>Share of Brightwell sales</th><th>Usual discount</th><th>Channel cost</th><th>Good to know</th></tr></thead>\n<tbody><tr><td>Own website</td><td data-l=\"Share\">15%</td><td data-l=\"Discount\">15%</td><td data-l=\"Channel cost\">About 9% (shipping and payment)</td><td data-l=\"Note\">You own the customer. 30% buy again within 3 months.</td></tr><tr><td>Amazon</td><td data-l=\"Share\">30%</td><td data-l=\"Discount\">20%</td><td data-l=\"Channel cost\">18% of selling price</td><td data-l=\"Note\">Ratings and reviews make or break a new launch here.</td></tr><tr><td>Flipkart</td><td data-l=\"Share\">10%</td><td data-l=\"Discount\">25%</td><td data-l=\"Channel cost\">16% of selling price</td><td data-l=\"Note\">Some sellers discount deeper than you want.</td></tr><tr><td>Quick commerce</td><td data-l=\"Share\">15%</td><td data-l=\"Discount\">10%</td><td data-l=\"Channel cost\">25% of selling price</td><td data-l=\"Note\">Growing fast in the big cities.</td></tr><tr><td>Modern & general trade</td><td data-l=\"Share\">30%</td><td data-l=\"Discount\">0%</td><td data-l=\"Channel cost\">36% (shop + distributor margins)</td><td data-l=\"Note\">Biggest reach, but takes 8 weeks to set up.</td></tr></tbody>\n</table></div>\n\n<h3>9. Launch timing</h3>\n<ul>\n<li>Launch day is <b>W0</b>, 12 weeks from today (today is W-12).</li>\n<li>Safety test: 8 weeks. Packaging: arrives 6 weeks after you order it. Making the first batch: 3 weeks after packaging arrives. Then 1 week to reach warehouses.</li>\n<li>Creators need the product 3 weeks before they post. Setting up shops takes 8 weeks.</li>\n</ul>";
 let pw = ""; try { pw = sessionStorage.getItem("lr_pw") || ""; } catch (e) {}
 
 function gate(msg){
@@ -85,11 +105,11 @@ async function load(){
     const j = await r.json();
     if (!j.ok) { try{sessionStorage.removeItem("lr_pw");}catch(e){} return gate(j.error === "wrong password" ? "That password didn't work." : "Couldn't find this candidate."); }
     try { sessionStorage.setItem("lr_pw", pw); } catch (e) {}
-    render(j.data, j.key);
+    render(j.data, j.key, j.app || {}, j.r1q || []);
   } catch (e) { gate("Couldn't reach the server. Check your connection and try again."); }
 }
 
-function render(d, key){
+function render(d, key, ap, r1q){
   const v = k => d[k] || "";
   const params = [["Insight","Review: Insight /5"],["Maths","Review: Commercial maths /5"],["Planning","Review: Planning /5"],["Execution","Review: Execution /5"],["Video","Review: Video defence /5"],["Problem solving","Review: Problem solving /5"],["P&L read","Review: P&L read /5"]];
   const cm = {}; v("Score comments").split("\n").forEach(l => { const i = l.indexOf(":"); if (i > 0) cm[l.slice(0,i).trim().toLowerCase()] = l.slice(i+1).trim(); });
@@ -103,6 +123,27 @@ function render(d, key){
   });
   const keysChars = v("Keys vs chars"); const m = keysChars.match(/(\d+) keys \/ (\d+) chars/);
   const lowKeys = m && (+m[1]) < (+m[2]) * 0.5;
+  const a1 = k => ap[k] || "";
+  const R1 = s => r1q.find(r => String(r[0]).indexOf(s) === 0) || ["", "", "", ""];
+  const picks = a1("Speed picks").split(/\s+/);
+  const gut = a1("Gut check").split(/\n+/).filter(x => x.trim());
+  const r1items = [
+    ["L1 Speed Round · Q1", "Picked: " + (picks[0]||"–")],
+    ["L1 Speed Round · Q2", "Picked: " + (picks[1]||"–")],
+    ["L1 Speed Round · Q3", "Picked: " + (picks[2]||"–")],
+    ["L1 Speed Round · Q4", "Picked: " + (picks[3]||"–")],
+    ["L2 Brain Dump", (a1("Brain dump: # ideas") ? a1("Brain dump: # ideas") + " ideas\n\n" : "") + a1("Brain dump")],
+    ["L3 Triage", a1("Triage")],
+    ["L4 Pick Your Bets", "Ranking:\n" + a1("Bets ranking") + "\n\nWhy #1 and #6, and what would change #1:\n" + a1("Bets why")],
+    ["L5 Channel Case", "1) Strongest vs most exciting:\n" + a1("Case: strongest vs exciting") + "\n\n2) Where the ₹1 Cr goes:\n" + a1("Case: where the 1 Cr goes") + "\n\n3) What could flip the call:\n" + a1("Case: missing data")],
+    ["L6 Name It (2 min)", a1("Name it")],
+    ["L6 Name It (3 min)", gut[0] || "", "L7 Gut Check · Creator deal"],
+    ["L7 Gut Check · Q1", gut[1] || ""],
+    ["L7 Gut Check · Q2", gut[2] || ""]
+  ].map(([step, ans, label]) => { const r = R1(step); return {label: label || r[0], q: r[1] + (r[2] ? "\n\n" + r[2] : ""), ans: ans, good: r[3]}; });
+  const qaRow = (q, a, good, asks) => `<div class="qa"><div class="q">${esc(q)}</div>
+      <div><div class="lbl">Their answer</div><div class="ans ${a?"":"empty"}">${a?esc(a):"No answer"}</div></div>
+      <div><div class="lbl">What a strong answer looks like</div><div class="good">${esc(good||"")}</div></div>${asks||""}</div>`;
   document.title = v("Name") + " · Launch Room Review";
   app.innerHTML = `
   <div class="eyebrow">Nat Habit · Launch Room review</div>
@@ -131,23 +172,29 @@ function render(d, key){
       </div>
     </div>
   </div>
-  <div class="card"><div class="lbl">Assignment 1: Category Run game</div>
-    <div class="chips" style="margin-top:2px"><span class="chip">Score <b>${esc(v("R1 game score /20") || "–")}</b></span>${v("R1 scores") ? `<span class="chip">${esc(v("R1 scores"))}</span>` : ""}</div>
+  ${grill.length ? `<div class="card"><div class="lbl">Questions to grill them on</div><ol class="grill">${grill.map(g => `<li>${esc(g.q)}<span class="where">On: ${esc(qName(g.field))}</span></li>`).join("")}</ol></div>` : ""}
+
+  <h2 class="part">Assignment 1: <span>The Category Run</span> (application game)</h2>
+  <div class="card"><div class="chips" style="margin-top:0"><span class="chip">Score <b>${esc(v("R1 game score /20") || "–")}</b></span>${v("R1 scores") ? `<span class="chip">${esc(v("R1 scores"))}</span>` : ""}<span class="chip">Speed round <b>${esc(a1("Speed score (/4)") || "–")}/4</b></span><span class="chip">Time <b>${esc(a1("Total minutes"))} min</b></span><span class="chip">Tab switches <b>${esc(a1("Tab switches"))}</b></span><span class="chip">${esc(a1("Keys vs chars"))}</span></div>
     ${v("R1 notes") ? `<div class="note" style="margin-top:10px">${esc(v("R1 notes"))}</div>` : ""}
+    ${a1("Check-in notes") ? `<div class="muted" style="margin-top:8px;font-size:13.5px">Check-in: ${esc(a1("Check-in notes"))}</div>` : ""}
+    <div class="muted" style="margin-top:8px;font-size:13.5px">${esc([a1("City"), a1("Years exp") && a1("Years exp")+" yrs", a1("CCTC (LPA)") && "CTC "+a1("CCTC (LPA)")+" LPA", a1("ECTC (LPA)") && "asks "+a1("ECTC (LPA)")+" LPA", a1("Notice (days)") !== "" && "notice "+a1("Notice (days)")+" days"].filter(Boolean).join(" · "))}</div>
   </div>
-  <div class="card"><div class="lbl">Assignment 2: Launch Room, graded on 7 things (out of 5)</div>
+  <details class="sec"><summary>All Assignment 1 questions, their answers and the strong answer</summary><div class="in">
+    ${r1q.length ? r1items.map(it => `<div class="lbl" style="margin-top:16px;color:var(--accent)">${esc(it.label)}</div>` + qaRow(it.q, it.ans, it.good)).join("") : `<p class="muted">Assignment 1 answers not found.</p>`}
+  </div></details>
+
+  <h2 class="part">Assignment 2: <span>The Launch Room</span></h2>
+  <details class="sec" open><summary>The case they were given</summary><div class="in ds">${DOSSIER}</div></details>
+  <div class="card"><div class="lbl">Graded on 7 things (out of 5)</div>
     ${params.map(([n,k]) => `<div class="grade"><div class="n">${n}</div><div class="s">${esc(v(k)||"–")}</div><div class="c">${esc(cm[n.toLowerCase()]||"")}</div></div>`).join("")}
   </div>
-  ${grill.length ? `<div class="card"><div class="lbl">Questions to grill them on</div><ol class="grill">${grill.map(g => `<li>${esc(g.q)}<span class="where">On: ${esc(qName(g.field))}</span></li>`).join("")}</ol></div>` : ""}
   ${v("Review: Notes") && v("Founder summary") ? `<div class="card"><div class="lbl">Claude's detailed notes</div><div class="note">${esc(v("Review: Notes"))}</div></div>` : ""}
 
   ${levels.map(L => `<section class="lvl"><h2>${esc(L.name)}</h2>
-    ${L.items.map(it => { const a = v(it.field); return `<div class="qa"><div class="q">${esc(it.q)}</div>
-      <div><div class="lbl">Their answer</div><div class="ans ${a?"":"empty"}">${a?esc(a):"No answer"}</div></div>
-      <div><div class="lbl">What a strong answer looks like</div><div class="good">${esc(it.good||"")}</div></div>
-      ${grill.filter(g => g.field === it.field).map(g => `<div class="ask"><b>Ask:</b> ${esc(g.q)}</div>`).join("")}</div>`; }).join("")}
+    ${L.items.map(it => qaRow(it.q, v(it.field), it.good, grill.filter(g => g.field === it.field).map(g => `<div class="ask"><b>Ask:</b> ${esc(g.q)}</div>`).join(""))).join("")}
   </section>`).join("")}
-  <p class="muted" style="margin-top:40px;font-size:13px">Pulled live from the Category Run sheet. Private: please don't share this link outside the hiring team.</p>`;
+  <p class="muted" style="margin-top:40px;font-size:13px">Case file shown is the current version; candidates before 27 Nov saw GST at 18%. Pulled live from the Category Run sheet. Private: please don't share this link outside the hiring team.</p>`;
 }
 load();
 </script>
