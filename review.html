@@ -9,7 +9,7 @@
 :root{--bg:#fff;--ink:#1d1d1b;--muted:#6b6660;--line:#ece7e1;--accent:#b8532a;--soft:#fbf3ee;--good:#2f5a3a;--goodbg:#f2f7f0;--warn:#a33b1f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
-.wrap{max-width:980px;margin:0 auto;padding:28px 16px 80px}
+.wrap{max-width:1320px;margin:0 auto;padding:28px 16px 80px}
 h1{font-size:28px;margin:0 0 4px;letter-spacing:-.01em}
 h1 .r{color:var(--accent)}
 .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
@@ -33,9 +33,10 @@ h1 .r{color:var(--accent)}
 .sc span{font-size:11.5px;color:var(--muted)}
 .lvl{margin-top:30px}
 .lvl h2{font-size:19px;margin:0 0 8px;border-bottom:2px solid var(--accent);padding-bottom:6px}
-.qa{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding:14px 0}
-@media(max-width:720px){.qa{grid-template-columns:1fr}}
-.q{grid-column:1/-1;font-weight:700}
+.qa{display:grid;grid-template-columns:minmax(170px,.75fr) 1.3fr 1.1fr;gap:14px;border-top:1px solid var(--line);padding:14px 0;align-items:start}
+@media(max-width:640px){.qa{grid-template-columns:1fr}}
+.q{font-weight:700;padding-top:18px;white-space:pre-wrap;font-size:14.5px}
+@media(max-width:640px){.q{padding-top:0}}
 .ans{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .ans.empty{color:var(--muted);font-style:italic}
 .good{white-space:pre-wrap;background:var(--goodbg);color:var(--good);border-radius:10px;padding:10px 12px;font-size:14px}
@@ -130,7 +131,11 @@ function render(d, key){
       </div>
     </div>
   </div>
-  <div class="card"><div class="lbl">Graded on 7 things (out of 5)</div>
+  <div class="card"><div class="lbl">Assignment 1: Category Run game</div>
+    <div class="chips" style="margin-top:2px"><span class="chip">Score <b>${esc(v("R1 game score /20") || "–")}</b></span>${v("R1 scores") ? `<span class="chip">${esc(v("R1 scores"))}</span>` : ""}</div>
+    ${v("R1 notes") ? `<div class="note" style="margin-top:10px">${esc(v("R1 notes"))}</div>` : ""}
+  </div>
+  <div class="card"><div class="lbl">Assignment 2: Launch Room, graded on 7 things (out of 5)</div>
     ${params.map(([n,k]) => `<div class="grade"><div class="n">${n}</div><div class="s">${esc(v(k)||"–")}</div><div class="c">${esc(cm[n.toLowerCase()]||"")}</div></div>`).join("")}
   </div>
   ${grill.length ? `<div class="card"><div class="lbl">Questions to grill them on</div><ol class="grill">${grill.map(g => `<li>${esc(g.q)}<span class="where">On: ${esc(qName(g.field))}</span></li>`).join("")}</ol></div>` : ""}
