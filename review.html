@@ -61,7 +61,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyU1ZDSpdgc-N-1XpP5CsYA
 const code = new URLSearchParams(location.search).get("c") || "";
 const app = document.getElementById("app");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const link = u => /^https?:\/\//.test(u) ? u : "";
+const link = u => { const m = String(u || "").match(/https?:\/\/\S+/); return m ? m[0] : ""; };
 let pw = ""; try { pw = sessionStorage.getItem("lr_pw") || ""; } catch (e) {}
 
 function gate(msg){
@@ -114,8 +114,8 @@ function render(d, key){
       <div class="note">${esc(v("Founder summary") || v("Review: Notes") || "Not scored yet.")}</div>
       ${v("Tanu's interview notes") ? `<div class="lbl" style="margin-top:12px">Tanu's interview notes</div><div class="note">${esc(v("Tanu's interview notes"))}</div>` : ""}
       <div class="links">
-        ${link(v("CV")) ? `<a href="${esc(v("CV"))}" target="_blank" rel="noopener">CV</a>` : ""}
-        ${link(v("L5 Video link")) ? `<a href="${esc(v("L5 Video link"))}" target="_blank" rel="noopener">Video (Level 5)</a>` : `<span class="muted">No video link</span>`}
+        ${link(v("CV")) ? `<a href="${esc(link(v("CV")))}" target="_blank" rel="noopener">CV</a>` : ""}
+        ${link(v("L5 Video link")) ? `<a href="${esc(link(v("L5 Video link")))}" target="_blank" rel="noopener">Video (Level 5)</a>` : `<span class="muted">No video link</span>`}
       </div>
     </div>
     <div class="card">
